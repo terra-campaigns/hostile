@@ -12,3 +12,4 @@ include_paths:
 
 exclude_paths:
   - _notions.md
+  - systems/generators
