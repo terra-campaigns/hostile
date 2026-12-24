@@ -57,7 +57,7 @@ Common folders:
 ### Canon hierarchy
 
 - **Tier 1 canon** is the published campaign notes (listed in `.agents/context/tier1_sources.yml` and indexed in `.agents/context/catalog.json`). These notes are strong canon.
-- **Tier 2 canon** is Project Memory, visible conversation, confirmed GM rulings in `.agents/context/decisions.md`, and archival session notes/prep in `_gm-materials/session-summaries/` and `_gm-materials/session-preps/`.
+- **Tier 2 canon** is Project Memory, visible conversation, confirmed GM rulings in `_gm-materials/rulings/` (compiled into `_gm-materials/.cache/tier2.json`), and archival session notes/prep in `_gm-materials/session-summaries/` and `_gm-materials/session-preps/`.
 - **Tier 3 canon** is reference material (Pillar 3 commercial PDFs kept outside Git and Obsidian Sync) and structured digests in `_gm-materials/digests/` (indexed in `.agents/context/references.json`). It should be used as influence and possibility, not as automatic Hostile canon.
 
 ### Context & Token Optimisation Policy
@@ -67,7 +67,7 @@ Common folders:
 - The catalogue is a navigation index, not a replacement for reading the note. Once located, open only the target file (using line-range reads where practical).
 - For Tier 3 setting lore or procedures, consult `_gm-materials/digests/` via `.agents/context/references.json` before opening raw PDFs.
 - Front-matter `hooks` field is deprecated and ignored across all agents and tooling. Do not add `hooks:` to new front matter.
-- Regenerate the local Tier 1 catalogue cache with `bundle exec jekyll build` (or `oude doctor --fix`) or automatically upon git commit. Do not commit `.agents/context/catalog.json` or `.agents/context/rolling_glossary.md` to Git.
+- Regenerate the local Tier 1 catalogue cache with `bundle exec jekyll build` (or `oude doctor --fix`) or automatically upon git commit. Do not commit `.agents/context/catalog.json`, `.agents/context/references.json`, `.agents/context/rolling_glossary.md`, or `_gm-materials/.cache/tier2.json` to Git.
 - For heavy batch text processing, extraction, or local summarisation, offload to local Ollama (`qwen2.5:14b`) over `localhost:11434`, always enforcing British English in prompt instructions.
 
 ## Campaign Specification
@@ -113,6 +113,7 @@ Common folders:
 - **Active Campaign Focus:** Gradient Descent is the primary active campaign. Sessions are played and recorded in Portuguese. Chapters are drafted bilingually: Portuguese prose first, followed by a `---` horizontal rule and an equivalent British English translation.
 - **Abandoned industrial megastructure:** a vast android factory, dark, broken, zero-G, and too large for humans.
 - **AI identity horror:** Monarch, brainscans, infiltrator androids, fake memories, and doubt over whether anyone is still human.
+- **Step 3 Session Prep Substitution (The Bends):** For Gradient Descent, Step 3 of session preparation (Regional Hazards & Misfortune Table) is replaced by the **BND (The Bends)** mechanic (*Gradient Descent*, p. 9). Roll a Bends Check (`d100` vs PC's Bends score) for each PC at the start of prep or appropriate transitions, logging any identity disintegration or psychological consequences directly into the briefing rather than generating an environmental hazard table.
 - **Corporate extraction nightmare:** artefact hunters, blockades, kill-teams, scavengers, and everyone trying to profit from a haunted machine.
 
 ## Markdown And Obsidian Conventions

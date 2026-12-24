@@ -7,6 +7,7 @@ has_toc: false
 
 parent: Mergulhadores
 title: Olmo
+id: olmo
 role: Scrapper, Android
 status: 
 bends: 14
